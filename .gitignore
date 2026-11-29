@@ -1,0 +1,11 @@
+build/
+build-*/
+.qmake.stash
+*.pro.user*
+*.obj
+*.pdb
+*.dll
+*.lib
+*.exe
+.vs/
+__pycache__/

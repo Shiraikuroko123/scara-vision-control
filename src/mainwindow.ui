@@ -1,0 +1,1908 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1600</width>
+    <height>660</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QTextBrowser" name="BrowserLog">
+    <property name="geometry">
+     <rect>
+      <x>2</x>
+      <y>450</y>
+      <width>911</width>
+      <height>182</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTextBrowser {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}</string>
+    </property>
+   </widget>
+   <widget class="MyGraphicsView" name="PointgraphicsView">
+    <property name="geometry">
+     <rect>
+      <x>2</x>
+      <y>0</y>
+      <width>911</width>
+      <height>440</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>930</x>
+      <y>-6</y>
+      <width>670</width>
+      <height>640</height>
+     </rect>
+    </property>
+    <property name="minimumSize">
+     <size>
+      <width>0</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="sizeIncrement">
+     <size>
+      <width>0</width>
+      <height>0</height>
+     </size>
+    </property>
+    <property name="font">
+     <font>
+      <family>微软雅黑</family>
+      <pointsize>15</pointsize>
+     </font>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTabBar::tab {
+    height: 40px;  /* 调整选项卡标签高度 */
+    min-width: 80px;
+}
+
+
+</string>
+    </property>
+    <property name="currentIndex">
+     <number>3</number>
+    </property>
+    <property name="iconSize">
+     <size>
+      <width>24</width>
+      <height>24</height>
+     </size>
+    </property>
+    <widget class="QWidget" name="tab_1">
+     <attribute name="title">
+      <string>主页</string>
+     </attribute>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>220</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>——————————————————————————</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_7">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>37</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>。</string>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="J2">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>100</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="decimals">
+       <number>3</number>
+      </property>
+      <property name="minimum">
+       <double>-9999.000000000000000</double>
+      </property>
+      <property name="maximum">
+       <double>9999.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="J3">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>149</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="decimals">
+       <number>3</number>
+      </property>
+      <property name="maximum">
+       <double>9999.000000000000000</double>
+      </property>
+      <property name="value">
+       <double>0.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="J1">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>50</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="decimals">
+       <number>3</number>
+      </property>
+      <property name="minimum">
+       <double>-99999.000000000000000</double>
+      </property>
+      <property name="maximum">
+       <double>99999.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_29">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>148</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>J3:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_28">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>198</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>J4:</string>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="J4">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>199</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="decimals">
+       <number>3</number>
+      </property>
+      <property name="minimum">
+       <double>-9999.000000000000000</double>
+      </property>
+      <property name="maximum">
+       <double>9999.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_16">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>180</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>。</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_8">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>88</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>。</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_15">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>146</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_25">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>99</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>J2:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_24">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>49</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>J1:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>17</x>
+        <y>0</y>
+        <width>210</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>SCARA实时关节角度</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>224</y>
+        <width>230</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>SCARA实时世界坐标</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_6">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>254</y>
+        <width>230</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>——————————————————————————</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_27">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>323</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>Y:</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_9">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>274</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_26">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>273</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>X:</string>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="S_X">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>274</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="decimals">
+       <number>3</number>
+      </property>
+      <property name="minimum">
+       <double>-99999.000000000000000</double>
+      </property>
+      <property name="maximum">
+       <double>99999.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_10">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>320</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QDoubleSpinBox" name="S_Y">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>324</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="decimals">
+       <number>3</number>
+      </property>
+      <property name="minimum">
+       <double>-99999.000000000000000</double>
+      </property>
+      <property name="maximum">
+       <double>99999.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_21">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>459</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>L2：</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_22">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>509</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>J1：</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label">
+      <property name="geometry">
+       <rect>
+        <x>11</x>
+        <y>390</y>
+        <width>230</width>
+        <height>16</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>——————————————————————————</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_12">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>408</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_20">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>409</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>L1：</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_23">
+      <property name="geometry">
+       <rect>
+        <x>40</x>
+        <y>554</y>
+        <width>30</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLabel {
+    background-color: white;    /* 白色背景 */
+    border-radius: 6px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="text">
+       <string>J2：</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="J1Angle">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>510</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="maximum">
+       <number>99999</number>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="L2Value">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>460</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="maximum">
+       <number>99999</number>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="L1Value">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>410</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="maximum">
+       <number>99999</number>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="J2Angle">
+      <property name="geometry">
+       <rect>
+        <x>80</x>
+        <y>555</y>
+        <width>90</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="maximum">
+       <number>99999</number>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_14">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>540</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>。</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>30</x>
+        <y>360</y>
+        <width>171</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>SCARA机械配置</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_11">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>454</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_13">
+      <property name="geometry">
+       <rect>
+        <x>180</x>
+        <y>489</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>。</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnLineDraw">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>10</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>直线规划</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="PointClear">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>380</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>点位清空</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="ClearPos">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>290</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>轨迹清空</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnPathend">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>102</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>结束</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="PoseToJoints">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>196</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>逆运动学姿态解算</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="Reduce">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>102</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>缩小</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="Scale">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>200</y>
+        <width>100</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="maximum">
+       <number>99999</number>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="Enlarge">
+      <property name="geometry">
+       <rect>
+        <x>470</x>
+        <y>10</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>放大</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_17">
+      <property name="geometry">
+       <rect>
+        <x>580</x>
+        <y>208</y>
+        <width>53</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_18">
+      <property name="geometry">
+       <rect>
+        <x>500</x>
+        <y>470</y>
+        <width>60</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>mm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_19">
+      <property name="geometry">
+       <rect>
+        <x>290</x>
+        <y>470</y>
+        <width>88</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="text">
+       <string>Z_Height</string>
+      </property>
+     </widget>
+     <widget class="QSpinBox" name="Z_height">
+      <property name="geometry">
+       <rect>
+        <x>390</x>
+        <y>470</y>
+        <width>97</width>
+        <height>39</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QSpinBox{
+    background-color: white;    /* 白色背景 */
+    border-radius: 1px;        /* 圆角（可选） */
+    border: 1px solid #969696;  /* 浅灰色边框（可选） */
+}
+</string>
+      </property>
+      <property name="buttonSymbols">
+       <enum>QAbstractSpinBox::NoButtons</enum>
+      </property>
+      <property name="maximum">
+       <number>99999</number>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnModeCheck">
+      <property name="geometry">
+       <rect>
+        <x>580</x>
+        <y>290</y>
+        <width>70</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>设置</string>
+      </property>
+     </widget>
+     <widget class="QComboBox" name="ModeCheck">
+      <property name="geometry">
+       <rect>
+        <x>450</x>
+        <y>290</y>
+        <width>120</width>
+        <height>50</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="contextMenuPolicy">
+       <enum>Qt::ActionsContextMenu</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QComboBox {
+    background-color: white;
+    border-radius: 1px;
+    border: 1px solid #969696;
+    padding: 3px 5px;
+    padding-right: 20px; /* 为下拉箭头留出空间 */
+	combobox-popup: 0;
+	min-height: 30px;
+}
+
+/* 下拉箭头样式 - 平整化处理 */
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 18px;
+    border-left-width: 0px; /* 移除左侧边框，使其与框体一致 */
+    border-top-right-radius: 1px;
+    border-bottom-right-radius: 1px;
+    background-color: transparent; /* 透明背景，与框体一致 */
+}
+
+QComboBox::down-arrow {
+	
+    image: url(:/Image/UPDown.png); /* 自定义箭头图标 */
+    width: 10px;
+    height: 10px;
+}
+
+/* 下拉框样式 */
+QComboBox QAbstractItemView {
+    border: 1px solid #969696;
+    background-color: white;
+    selection-background-color: #E0E0E0;
+    padding: 0px; /* 消除内边距，使下拉框大小与正常框体一致 */
+    margin: 0px;  /* 消除外边距 */
+}</string>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <item>
+       <property name="text">
+        <string>随动</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>取料</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QPushButton" name="GetPos">
+      <property name="geometry">
+       <rect>
+        <x>450</x>
+        <y>380</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>获取点位</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>工程</string>
+     </attribute>
+     <widget class="QPushButton" name="DeleteJrke">
+      <property name="geometry">
+       <rect>
+        <x>21</x>
+        <y>110</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>消除安全限制</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="Jrke">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>20</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>安全检测</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="OpenPath">
+      <property name="geometry">
+       <rect>
+        <x>23</x>
+        <y>203</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>打开路径图</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="SavePath">
+      <property name="geometry">
+       <rect>
+        <x>23</x>
+        <y>290</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>保存路径图</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnCameraConfig">
+      <property name="geometry">
+       <rect>
+        <x>21</x>
+        <y>380</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>相机参数</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="Block">
+      <property name="geometry">
+       <rect>
+        <x>190</x>
+        <y>20</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>屏蔽圆</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="DeleteBlock">
+      <property name="geometry">
+       <rect>
+        <x>190</x>
+        <y>110</y>
+        <width>140</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>消除屏蔽圆</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_4">
+     <attribute name="title">
+      <string>视觉</string>
+     </attribute>
+     <widget class="MyGraphicsView" name="imagegraphicsView">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>670</width>
+        <height>461</height>
+       </rect>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="processImageButton">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>470</y>
+        <width>131</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>processImageButton</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="selectImageButton">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>470</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>selectImageButton</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="WDTensor">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>470</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>WDTensor</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="WDAngle">
+      <property name="geometry">
+       <rect>
+        <x>480</x>
+        <y>470</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>WDAngle</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnConnectCamera">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>520</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>连接相机</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnContinousImg">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>520</y>
+        <width>130</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>采集图像</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnClearNine">
+      <property name="geometry">
+       <rect>
+        <x>500</x>
+        <y>520</y>
+        <width>51</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(231, 253, 255);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>清空</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnRecordCoord">
+      <property name="geometry">
+       <rect>
+        <x>410</x>
+        <y>520</y>
+        <width>81</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(231, 253, 255);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>记录坐标</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btnCalcMapping">
+      <property name="geometry">
+       <rect>
+        <x>560</x>
+        <y>520</y>
+        <width>51</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(231, 253, 255);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>映射</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnNineCalibTest">
+      <property name="geometry">
+       <rect>
+        <x>320</x>
+        <y>520</y>
+        <width>81</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>微软雅黑</family>
+        <pointsize>13</pointsize>
+       </font>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(231, 253, 255);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>相机标定</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>全自动</string>
+     </attribute>
+     <widget class="QPushButton" name="BtnStop">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>110</y>
+        <width>130</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>取消</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="BtnStart">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>20</y>
+        <width>130</width>
+        <height>60</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+	
+	background-color: rgb(191, 191, 191);
+     border-radius: 5px;
+}
+QPushButton:hover {
+    background-color: lightblue; /* 悬停时的颜色 */
+}</string>
+      </property>
+      <property name="text">
+       <string>启动</string>
+      </property>
+     </widget>
+     <widget class="MyGraphicsView" name="imagegraphicsView_2">
+      <property name="geometry">
+       <rect>
+        <x>150</x>
+        <y>10</y>
+        <width>510</width>
+        <height>480</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MyGraphicsView</class>
+   <extends>QGraphicsView</extends>
+   <header>mygraphicsview.h</header>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+</ui>

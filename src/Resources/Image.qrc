@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Image/backspace.png</file>
+        <file>Image/enter.png</file>
+        <file>Image/space.png</file>
+        <file>Image/caplock.png</file>
+        <file>Image/pack_up.png</file>
+        <file>Image/line_down.png</file>
+        <file>Image/line2.png</file>
+        <file>Image/more_line.png</file>
+        <file>Image/rectangle.png</file>
+        <file>Image/UPDown.png</file>
+        <file>Image/arc.png</file>
+        <file>Image/circle.png</file>
+        <file>Image/anti.png</file>
+        <file>Image/correct.png</file>
+        <file>Image/保存.png</file>
+    </qresource>
+</RCC>
