@@ -1,82 +1,398 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SCARA 视觉测量与多轴运动控制 · 谌章伟</title>
-  <meta name="description" content="武汉大学本科毕业设计。查看 SCARA 机械臂实拍、九点标定实验、几何检测结果和 Qt/C++ 上位机源码。">
-  <meta name="theme-color" content="#171916">
-  <link rel="canonical" href="https://shiraikuroko123.github.io/scara-vision-control/">
-  <meta property="og:type" content="website"><meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="SCARA 视觉测量与多轴运动控制 · 谌章伟">
-  <meta property="og:description" content="从相机平面坐标到机械臂轨迹。含答辩演示、交互标定实验、毕业论文与完整工程入口。">
-  <meta property="og:url" content="https://shiraikuroko123.github.io/scara-vision-control/">
-  <meta property="og:image" content="https://shiraikuroko123.github.io/scara-vision-control/media/poster.jpg"><meta property="og:image:alt" content="实验台上红色 SCARA 机械臂及工件">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="SCARA 视觉测量与多轴运动控制">
-  <meta name="twitter:description" content="谌章伟 · 武汉大学本科毕业设计。机械臂实拍、标定实验、论文与工程源码。">
-  <meta name="twitter:image" content="https://shiraikuroko123.github.io/scara-vision-control/media/poster.jpg">
-  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
-</head>
-<body>
-  <a class="skip" href="#main">跳至正文</a>
-  <header class="mast" id="top"><div class="wrap mast-inner">
-    <a class="brand" href="#top" aria-label="SCARA 项目首页"><span class="brand-mark" aria-hidden="true"></span>SCARA<span class="brand-slash"> / </span><span class="brand-by">谌章伟</span></a>
-    <nav aria-label="站点导航"><a href="#system">系统设计</a><a href="#calibration">标定实验</a><a class="code-nav" href="https://github.com/Shiraikuroko123/scara-vision-control">GitHub <span aria-hidden="true">↗</span></a></nav>
-  </div></header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-picture"><img src="media/poster.jpg" alt="实验台实拍，红色 SCARA 机械臂与工作平面内的工件" fetchpriority="high"></div>
-      <div class="hero-veil"></div>
-      <div class="wrap hero-inside">
-        <div class="hero-text">
-          <p class="eyebrow hero-kicker"><span></span> 武汉大学  /  本科毕业设计</p>
-          <h1 id="hero-title"><span class="wordmark" lang="en">SCARA</span><span class="hero-zh">视觉测量与多轴运动控制</span></h1>
-          <p class="hero-intro">从工业相机中的一个像素点，到机械臂可执行的一段轨迹。</p>
-          <div class="hero-actions"><a class="play" id="open-film" href="media/demo.mp4"><span class="play-icon" aria-hidden="true">▶</span>观看实机演示</a><a class="paper" href="media/thesis.pdf">阅读论文 <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <div class="hero-caption"><span class="record-mark"></span>实验台实拍 <span class="caption-line"></span>答辩视频截帧</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SCARA · 基于机器视觉的精密尺寸测量与多轴运动控制系统设计 | 谌章伟</title>
+    <meta
+      name="description"
+      content="武汉大学本科毕业设计。查看 SCARA 机械臂实拍、九点标定实验、几何检测结果和 Qt/C++ 上位机源码。"
+    />
+    <meta name="theme-color" content="#f6f4ed" />
+    <link rel="canonical" href="https://shiraikuroko123.github.io/scara-vision-control/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="SCARA 视觉测量与多轴运动控制 · 谌章伟" />
+    <meta
+      property="og:description"
+      content="从相机平面坐标到机械臂轨迹。含答辩演示、坐标标定与工具偏置交互、毕业论文与工程源码。"
+    />
+    <meta property="og:url" content="https://shiraikuroko123.github.io/scara-vision-control/" />
+    <meta
+      property="og:image"
+      content="https://shiraikuroko123.github.io/scara-vision-control/media/poster.jpg"
+    />
+    <meta property="og:image:alt" content="实验台上红色 SCARA 机械臂及工件" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SCARA 视觉测量与多轴运动控制" />
+    <meta
+      name="twitter:description"
+      content="谌章伟 · 武汉大学本科毕业设计。机械臂实拍、标定实验、论文与工程源码。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://shiraikuroko123.github.io/scara-vision-control/media/poster.jpg"
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <link rel="stylesheet" href="taskpoint.css" />
+    <script src="taskpoint.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">跳至正文</a>
+    <header class="mast">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top"
+          ><img src="icon.svg" width="28" height="28" alt="" /><b>谌章伟</b><span> / 机器人项目</span></a
+        >
+        <nav aria-label="项目导航">
+          <a href="#system">视觉测量</a><a href="#motion">运动控制</a><a href="#results">实验结果</a
+          ><a class="repo" href="https://github.com/Shiraikuroko123/scara-vision-control">GitHub ↗</a>
+        </nav>
       </div>
-    </section>
-    <div class="metrics"><div class="wrap metrics-inner" aria-label="实验记录摘要">
-      <div><span class="metric-label">平面标定</span><strong>9<small> 点</small></strong><span>像素与机械坐标配对</span></div>
-      <div><span class="metric-label">标定尺度</span><strong>0.081<small> mm/px</small></strong><span>仿射矩阵主尺度项的近似值</span></div>
-      <div><span class="metric-label">状态轮询</span><strong>≈5<small> ms</small></strong><span>上位机读取控制器状态的周期</span></div>
-    </div></div>
-    <section class="wrap section" id="system" aria-labelledby="system-title">
-      <p class="eyebrow paper-kicker"><span></span> SYSTEM DESIGN</p>
-      <div class="section-head"><h2 id="system-title">从图像到轨迹</h2><p>相机输出的是像素，控制器接收的是轨迹点。Qt 上位机把视觉测量、坐标换算和轨迹下发接在同一条处理链路上。</p></div>
-      <div class="flow">
-        <article><div class="flow-symbol viewfinder" aria-hidden="true">⌖</div><h3>测量与标定</h3><p>提取目标轮廓、圆心与主方向。使用九组对应点拟合二维仿射矩阵，把像素中心转换为机械平面坐标。</p><a href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/PixelToRobotMapper.cpp">坐标映射源码 <span aria-hidden="true">↗</span></a></article>
-        <article><div class="flow-symbol" aria-hidden="true"><svg viewBox="0 0 44 30"><path d="M5 24 23 6l15 11"/><circle cx="5" cy="24" r="3"/><circle cx="23" cy="6" r="3"/><circle cx="38" cy="17" r="3"/></svg></div><h3>运动与插补</h3><p>通过 SCARA 正逆运动学联系末端位置与关节量，检查工作空间，对直线和圆弧进行插补，生成有序的轨迹点。</p><a href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/scara_robot_enhanced.cpp">运动规划源码 <span aria-hidden="true">↗</span></a></article>
-        <article><div class="flow-symbol" aria-hidden="true"><svg viewBox="0 0 44 30"><path d="M3 9h32l-6-6m6 6-6 6M41 22H9l6-6m-6 6 6 6"/></svg></div><h3>下发与反馈</h3><p>通信线程按控制器状态组织轨迹分包。状态字 999 请求下一包，666 请求重发上一包，另用标志区分中间点与终点。</p><a href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/trajectorysender.cpp">轨迹发送源码 <span aria-hidden="true">↗</span></a></article>
-      </div>
-      <div class="figures"><figure><a href="media/vision-console.webp" aria-label="放大 Qt 视觉测量上位机截图"><img src="media/vision-console.webp" alt="Qt 上位机中的视觉测量界面" loading="lazy" decoding="async"></a><figcaption><span>图 6.1</span>Qt 视觉测量上位机</figcaption></figure><figure><a href="media/target-pose.webp" aria-label="放大目标姿态检测结果"><img src="media/target-pose.webp" alt="实验中零件轮廓、主方向及姿态角的检测结果" loading="lazy" decoding="async"></a><figcaption><span>图 7.4</span>零件的几何姿态检测</figcaption></figure></div>
-    </section>
-    <section class="lab section" id="calibration" aria-labelledby="lab-title"><div class="wrap">
-      <p class="eyebrow hero-kicker"><span></span> CALIBRATION LAB</p>
-      <div class="section-head"><h2 id="lab-title">坐标标定实验台</h2><p>在图中点选位置，或调节像素坐标，观察同一个点在机械平面中的位置。此交互使用论文式（7.1）的标定矩阵进行教学演示。</p></div>
-      <div class="lab-layout">
-        <div class="scope">
-          <div class="instrument-head"><b>图像平面</b><span>u / v  ·  px</span></div>
-          <svg id="scope" viewBox="0 0 640 400" preserveAspectRatio="none" role="img" aria-label="像素坐标示意平面。可在图中点选位置，也可使用下方的坐标滑块。"><defs><pattern id="grid-small" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#41473e" stroke-width="1"/></pattern><pattern id="grid-large" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" fill="url(#grid-small)"/><path d="M160 0H0V160" fill="none" stroke="#5a6256" stroke-width="1"/></pattern></defs><rect width="640" height="400" fill="url(#grid-large)"/><g id="cursor" transform="translate(320 200)"><path d="M-640 0H640M0-400V400" stroke="#ff7949" stroke-width="1" stroke-dasharray="6 7"/><circle r="15" fill="none" stroke="#ff7949" stroke-width="2"/><circle r="3" fill="#ff7949"/></g></svg>
-          <div class="instrument-foot"><span>原点位于左上角</span><span>u → &nbsp; v ↓</span></div>
+    </header>
+    <main id="main">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <p class="byline"><i></i>武汉大学电子信息学院<span>/</span>本科毕业设计<span>/</span>2026</p>
+        <div class="title-row">
+          <div class="wordmark" aria-hidden="true">SCARA<span>.</span></div>
+          <h1 id="hero-title">基于机器视觉的精密尺寸测量<br class="large-only" />与多轴运动控制系统设计</h1>
         </div>
-        <div class="console"><h3>像素输入</h3>
-          <label for="coord-u">横坐标 u <span><output id="u-value" for="coord-u">320</output> px</span></label><input type="range" id="coord-u" min="0" max="640" value="320" step="1">
-          <label for="coord-v">纵坐标 v <span><output id="v-value" for="coord-v">200</output> px</span></label><input type="range" id="coord-v" min="0" max="400" value="200" step="1">
-          <div class="readout"><h3>机械坐标输出</h3><p>X <strong id="out-x">154.25</strong> mm</p><p>Y <strong id="out-y">291.73</strong> mm</p></div>
-          <button class="reset" id="reset" type="button">恢复中心点 <span aria-hidden="true">↺</span></button>
+        <div class="hero-deck">
+          <p>从相机里的工件中心与朝向，算出工具作用点，生成机械臂可接收的关节轨迹。</p>
+          <a href="media/thesis.pdf">阅读论文 ↗</a>
         </div>
-      </div>
-      <details class="equation"><summary>查看标定矩阵与适用条件</summary><div><p class="formula">X = −0.081678u − 0.000254v + 180.434325<br>Y = −0.001022u + 0.080944v + 275.869569</p><p>输入单位为像素，输出单位为毫米。论文在固定相机安装、固定平面和光照条件下获得该矩阵。图中的输入范围供交互演示使用，超出标定区域时需要重新验证。</p></div></details>
-    </div></section>
-    <section class="wrap section findings" aria-labelledby="findings-title"><p class="eyebrow paper-kicker"><span></span> EXPERIMENTAL RESULTS</p>
-      <div class="section-head"><h2 id="findings-title">实验记录</h2><p>摘自毕业论文第七章。视觉候选框、标定矩阵和通信状态分别对应三个不同层面的验证。</p></div>
-      <dl class="findings-list"><div><dt>有向目标检测</dt><dd><strong>99.29% <small>mAP50</small></strong><p>YOLO11-OBB 在天海缺陷验证集上提取有向候选框，mAP50–95 为 95.18%。现场推理速度与独立测试集表现仍待验证。</p></dd></div><div><dt>坐标映射</dt><dd><strong>1.3% <small>最大耦合项占比</small></strong><p>非主对角项相对于主尺度项的比值，反映二维坐标轴的耦合程度。独立验证点的毫米残差与末端绝对定位误差仍需实测。</p></dd></div><div><dt>轨迹通信</dt><dd><strong>999 / 666 <small>发送 / 重发</small></strong><p>以上位机软件联调确认分包、状态反馈与异常重发。实物长期重复定位精度仍需单独量化。</p></dd></div></dl>
-    </section>
-    <section class="resources" aria-labelledby="resources-title"><div class="wrap resource-inner"><div><p class="eyebrow paper-kicker"><span></span> PROJECT FILES</p><h2 id="resources-title">论文与工程</h2><p>《基于机器视觉的精密尺寸测量与多轴运动控制系统设计》<br>谌章伟 · 武汉大学电子信息学院 · 2026</p></div><div class="resource-links"><a href="media/thesis.pdf"><span>毕业论文</span><small>PDF ↗</small></a><a href="https://github.com/Shiraikuroko123/scara-vision-control"><span>工程源码</span><small>GitHub ↗</small></a><a href="media/defense.pdf"><span>答辩讲稿</span><small>PDF ↗</small></a><a href="media/demo.mp4"><span>答辩演示视频</span><small>MP4 ↗</small></a></div></div></section>
-  </main>
-  <footer><div class="wrap"><span>谌章伟 · 2026</span><a href="#top">回到顶部 ↑</a></div></footer>
-  <dialog id="film" aria-labelledby="film-title"><header><h2 id="film-title">SCARA 工作台实拍</h2><button id="close-film" type="button" aria-label="关闭视频">关闭 ×</button></header><video id="demo" controls playsinline preload="none" poster="media/poster.jpg" aria-label="本科毕业答辩机械臂运行演示"><source src="media/demo.mp4" type="video/mp4"></video><p>毕业答辩演示片段，记录机械臂在实验工作台上的运行过程。<a href="media/demo.mp4">打开视频文件 ↗</a></p></dialog>
-</body>
+        <div class="evidence-strip">
+          <figure class="workcell">
+            <a
+              id="open-film"
+              class="film-link"
+              href="media/demo.mp4"
+              aria-label="播放约 15 秒的 SCARA 工作台实机录像"
+              ><img
+                src="media/poster.jpg"
+                width="1280"
+                height="720"
+                alt="红色 SCARA 机械臂位于蓝色托盘与绿色零件工作面之间"
+                fetchpriority="high"
+              /><span class="film-button"
+                ><i aria-hidden="true">▶</i> 播放实机录像 <small>00:15</small></span
+              ></a
+            >
+            <figcaption><span>答辩实录</span>机械臂在两个工作区域间往返，末端升降。</figcaption>
+          </figure>
+          <figure class="capture">
+            <div class="capture-head"><span class="scope-mark" aria-hidden="true">⌖</span> 视觉上位机</div>
+            <a class="shot" href="media/vision-console.webp"
+              ><img
+                src="media/vision-console.webp"
+                width="1430"
+                height="769"
+                alt="视觉页左侧显示零件灰度图和标定操作，右侧显示工作空间与日志"
+            /></a>
+            <p>采集线程传入图像，Qt 界面记录标定点，后台通信线程读取执行端状态。</p>
+            <figcaption><a href="media/thesis.pdf#page=51">图 6.1(c) · 视觉页 ↗</a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <nav class="wrap contents" aria-label="系统流程">
+        <a href="#system"><span>工件图像</span>提取中心与朝向</a
+        ><a href="#calibration"><span>平面标定</span>从像素到毫米</a
+        ><a href="#taskpoint"><span>工具坐标</span>算出作用点</a
+        ><a href="#motion"><span>运动控制</span>生成与下发轨迹</a>
+      </nav>
+      <section id="system" class="wrap chapter">
+        <div class="section-intro">
+          <p class="kicker">第 3–4 章 / 视觉测量</p>
+          <h2 id="system-title">从工件轮廓读出姿态</h2>
+          <p>
+            同一台相机要看清小零件的轮廓，也要覆盖多个检测位置。多轴机构负责切换检测位置，各处识别出的目标用同一个机械平面坐标系表示。
+          </p>
+        </div>
+        <div class="story-grid">
+          <figure class="plate">
+            <a href="media/thesis-vision-stages.webp"
+              ><img
+                src="media/thesis-vision-stages.webp"
+                width="1200"
+                height="1044"
+                loading="lazy"
+                alt="论文六步图，展示从工件原图、轮廓到最终姿态标注的过程"
+            /></a>
+            <figcaption><a href="media/thesis.pdf#page=34">图 4.3 ↗</a> 从相机原图到工件姿态标注</figcaption>
+          </figure>
+          <div class="marginalia">
+            <h3>几何形状决定提取方法</h3>
+            <p>
+              圆形目标由轮廓拟合圆心。长条大目标根据主要轮廓确定长轴，小目标的轮廓容易破碎，先取凸包，再用主成分分析（PCA）估计主方向。接近圆形或正方形时，长轴方向难以稳定确定。
+            </p>
+            <h3>旋转框如何回到原图</h3>
+            <p>
+              YOLO11-OBB
+              给出缺陷的中心、尺度和旋转角。输入图像经过缩放与补边，输出框必须扣除左侧与顶部的实际填充量、还原缩放，才能与原始像素坐标对应。
+            </p>
+            <div class="source-links">
+              <a href="media/target-pose.webp">查看姿态识别样例 · 图 7.4 ↗</a
+              ><a href="#results">查看缺陷检测结果 ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="dark chapter" id="calibration">
+        <div class="wrap">
+          <div class="section-intro">
+            <p class="kicker">第 3、7 章 / 九点标定</p>
+            <h2 id="lab-title">同一个点，两套坐标</h2>
+            <p>
+              提取九个标记的圆心，按行列与机械示教点配对。每对点给出 X、Y 两个约束，共 18
+              个标量方程，拟合二维仿射矩阵的六个系数。
+            </p>
+          </div>
+          <div class="cal-notes">
+            <p>
+              试着增大横坐标 <b>u</b>。在这次安装条件下，图像向右移动 100 px、纵坐标不变，映射得到的机械 X
+              会减小约 8.17 mm。
+            </p>
+            <a href="media/thesis.pdf#page=59">式（7.1） · 论文第 52 页 ↗</a>
+          </div>
+          <div class="lab-layout">
+            <div class="scope">
+              <div class="instrument-head"><b>图像平面</b><span>u / v · px</span></div>
+              <svg
+                id="scope"
+                viewBox="0 0 640 400"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="像素坐标示意平面。可在图中点选位置，也可使用下方的坐标滑块。"
+              >
+                <defs>
+                  <pattern id="grid-small" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none" stroke="#41473e" stroke-width="1" />
+                  </pattern>
+                  <pattern id="grid-large" width="160" height="160" patternUnits="userSpaceOnUse">
+                    <rect width="160" height="160" fill="url(#grid-small)" />
+                    <path d="M160 0H0V160" fill="none" stroke="#5a6256" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="640" height="400" fill="url(#grid-large)" />
+                <g id="cursor" transform="translate(320 200)">
+                  <path d="M-640 0H640M0-400V400" stroke="#ff7949" stroke-width="1" stroke-dasharray="6 7" />
+                  <circle r="15" fill="none" stroke="#ff7949" stroke-width="2" />
+                  <circle r="3" fill="#ff7949" />
+                </g>
+              </svg>
+              <div class="instrument-foot"><span>原点位于左上角</span><span>u → &nbsp; v ↓</span></div>
+            </div>
+            <div class="console">
+              <h3>像素输入</h3>
+              <label for="coord-u"
+                >横坐标 u <span><output id="u-value" for="coord-u">320</output> px</span></label
+              ><input type="range" id="coord-u" min="0" max="640" value="320" step="1" />
+              <label for="coord-v"
+                >纵坐标 v <span><output id="v-value" for="coord-v">200</output> px</span></label
+              ><input type="range" id="coord-v" min="0" max="400" value="200" step="1" />
+              <div class="readout">
+                <h3>机械坐标输出</h3>
+                <p>X <strong id="out-x">154.25</strong> mm</p>
+                <p>Y <strong id="out-y">291.73</strong> mm</p>
+              </div>
+              <button class="reset" id="reset" type="button">
+                恢复中心点 <span aria-hidden="true">↺</span>
+              </button>
+            </div>
+          </div>
+          <details class="equation">
+            <summary>查看标定矩阵与适用条件</summary>
+            <div>
+              <p class="formula">
+                X = −0.081678u − 0.000254v + 180.434325<br />Y = −0.001022u + 0.080944v + 275.869569
+              </p>
+              <p>
+                输入单位为像素，输出单位为毫米。论文在固定相机安装、固定平面和光照条件下获得该矩阵。图中的输入范围供交互演示使用，超出标定区域时需要重新验证。
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="wrap chapter" id="taskpoint">
+        <div class="section-intro">
+          <p class="kicker">第 4 章 / 工具偏置</p>
+          <h2>工件转动，加工点也会移动</h2>
+          <p>
+            夹具要对准的孔位可能偏离工件中心。先修正相机与机械坐标的旋向及夹具安装偏角，再让工具偏置随工件旋转，最后加回中心坐标。
+          </p>
+        </div>
+        <figure class="interactive">
+          <task-point-demo><p>工具作用点等于机械平面中的工件中心加上旋转后的工具偏置。</p></task-point-demo>
+          <figcaption>
+            <a href="media/thesis.pdf#page=40">式（4.19） · 论文第 33 页 ↗</a>
+            调节角度，可查看偏置点在机械坐标系中的位置。<a href="media/thesis-task-transform.webp"
+              >图 4.7 · 参数转换流程 ↗</a
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section class="motion chapter" id="motion">
+        <div class="wrap">
+          <div class="section-intro">
+            <p class="kicker">第 5–6 章 / 运动控制</p>
+            <h2>从作用点到关节轨迹</h2>
+            <p>
+              同一平面位置可能有肘上、肘下两组逆解。沿着直线或圆弧运动时，相邻位置还需要对应连续、合法的关节状态。
+            </p>
+          </div>
+          <div class="mechanics">
+            <article>
+              <h3>沿用上一点的关节状态</h3>
+              <p>
+                对插补点先检查工作空间和关节限位，再参照前一点的关节状态选解。若一段路径无法获得连续合法的解，程序将其二分，用前半段的终态继续求解后半段。
+              </p>
+              <div class="source-links">
+                <a
+                  href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/scara_robot_enhanced.cpp#L167"
+                  >逆运动学源码 ↗</a
+                ><a
+                  href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/scara_robot_enhanced.cpp#L456"
+                  >分段插补源码 ↗</a
+                >
+              </div>
+            </article>
+            <article>
+              <h3>按控制器请求逐点下发</h3>
+              <dl class="states">
+                <div>
+                  <dt>999</dt>
+                  <dd>控制器请求下一点，上位机写入关节量与世界坐标。</dd>
+                </div>
+                <div>
+                  <dt>666</dt>
+                  <dd>重发上一包，保留当前进度。</dd>
+                </div>
+                <div>
+                  <dt>111 / 222</dt>
+                  <dd>分别标记普通点与末点发送完成。</dd>
+                </div>
+              </dl>
+              <div class="source-links">
+                <a href="media/thesis.pdf#page=66">表 7.10 · 通信联调 ↗</a
+                ><a
+                  href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/trajectorysender.cpp#L119"
+                  >发送与重发源码 ↗</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap chapter" id="results">
+        <div class="section-intro">
+          <p class="kicker">第 7–8 章 / 实验与讨论</p>
+          <h2 id="findings-title">实验测到了什么</h2>
+          <p>
+            天海缺陷验证集用于评价有向框的检测表现。机械坐标换算和控制器通信分别使用标定矩阵与状态记录验证。
+          </p>
+        </div>
+        <div class="results-grid">
+          <div class="score">
+            <p>YOLO11-OBB · 验证集 mAP50–95</p>
+            <strong>95.18<span>%</span></strong>
+            <p>输入 640 × 640，训练 400 轮。第 385 轮的验证集 mAP50–95 最高，第 400 轮为 94.64%。现场推理耗时与独立测试集表现仍待验证。</p>
+            <dl class="score-sub">
+              <div>
+                <dt>精确率</dt>
+                <dd>97.76%</dd>
+              </div>
+              <div>
+                <dt>召回率</dt>
+                <dd>99.41%</dd>
+              </div>
+              <div>
+                <dt>mAP50</dt>
+                <dd>99.29%</dd>
+              </div>
+            </dl>
+            <div class="source-links">
+              <a href="media/thesis.pdf#page=62">表 7.6 · 同一轮次指标 ↗</a
+              ><a href="media/thesis-precision-recall.webp">图 7.2(a) · PR 曲线 ↗</a>
+            </div>
+          </div>
+          <figure class="plate">
+            <a href="media/thesis-validation-predictions.webp"
+              ><img
+                src="media/thesis-validation-predictions.webp"
+                width="1720"
+                height="1312"
+                alt="天海缺陷验证集上的零件表面旋转预测框、类别与置信度"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <a href="media/thesis.pdf#page=64">图 7.3(b) ↗</a> 验证集上的缺陷旋转框预测
+            </figcaption>
+          </figure>
+        </div>
+        <dl class="record">
+          <div>
+            <dt>标定尺度</dt>
+            <dd>
+              <b>约 0.081 mm/px</b> 是矩阵的主尺度。给定 0.5 px 的中心定位扰动，其传播上界约为 0.041
+              mm。独立验证点的残差记录尚不完整。<a href="media/thesis.pdf#page=59">表 7.3 ↗</a>
+            </dd>
+          </div>
+          <div>
+            <dt>控制器通信</dt>
+            <dd>
+              <b>约 5 ms</b>
+              是上位机查询执行端状态的轮询间隔。联调覆盖正常发送、重发、末点标记及不可达目标拦截。<a
+                href="media/thesis.pdf#page=66"
+                >表 7.10–7.11 ↗</a
+              >
+            </dd>
+          </div>
+          <div>
+            <dt>待实物测量</dt>
+            <dd>
+              末端绝对定位误差、重复定位精度、沿轨迹的执行偏差，以及飞拍触发的时序误差仍待量化。<a
+                href="media/thesis.pdf#page=69"
+                >第 8 章 ↗</a
+              >
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="resources">
+        <div class="wrap res-inner">
+          <div>
+            <p class="kicker">项目资料</p>
+            <h2 id="resources-title">论文与源码</h2>
+            <p>谌章伟 · 武汉大学 · 2026</p>
+          </div>
+          <div class="res-links">
+            <a href="media/thesis.pdf">毕业论文 <small>PDF ↗</small></a
+            ><a href="https://github.com/Shiraikuroko123/scara-vision-control"
+              >Qt / C++ 工程源码 <small>GitHub ↗</small></a
+            ><a href="media/defense.pdf">答辩幻灯片 <small>PDF ↗</small></a
+            ><a href="media/demo.mp4">工作台运行录像 <small>MP4 ↗</small></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"><span>谌章伟 / SCARA</span><a href="#top">回到顶部 ↑</a></footer>
+    <dialog id="film" aria-labelledby="film-title">
+      <header>
+        <h2 id="film-title">SCARA 工作台实机录像</h2>
+        <button id="close-film" type="button" aria-label="关闭视频">关闭 ×</button>
+      </header>
+      <video id="demo" controls playsinline preload="none" poster="media/poster.jpg">
+        <source src="media/demo.mp4" type="video/mp4" />
+      </video>
+      <p>
+        14.7 秒，无音轨。红色机械臂在蓝色托盘与绿色工作面之间往返，末端在不同位置升降。<a href="media/demo.mp4"
+          >打开视频文件 ↗</a
+        >
+      </p>
+    </dialog>
+  </body>
 </html>
