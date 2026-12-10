@@ -2,7 +2,7 @@ const film = document.querySelector('#film');
 const video = document.querySelector('#demo');
 const filmLink = document.querySelector('#open-film');
 
-if (typeof film.showModal === 'function') {
+if (film && filmLink && typeof film.showModal === 'function') {
   filmLink.addEventListener('click', (event) => {
     event.preventDefault();
     film.showModal();

@@ -267,3 +267,5 @@ footer.wrap a:hover { color: var(--orange); }
   .title-row .large-only { display: initial; }
   .title-row h1:not(.wordmark) { max-width: none; }
 }
+
+.workcell video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--dark); }

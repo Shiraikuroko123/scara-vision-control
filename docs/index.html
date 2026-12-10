@@ -67,22 +67,21 @@
         </div>
         <div class="evidence-strip">
           <figure class="workcell">
-            <a
-              id="open-film"
-              class="film-link"
-              href="media/demo.mp4"
-              aria-label="Play 15-second real-robot SCARA workcell demonstration"
-              ><img
-                src="media/poster.jpg"
-                width="1280"
-                height="720"
-                alt="Red SCARA robot arm positioned between a blue tray and a green part work surface"
-                fetchpriority="high"
-              /><span class="film-button"
-                ><i aria-hidden="true">▶</i> Play real-robot video <small>00:15</small></span
-              ></a
+            <video
+              id="workcell-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              poster="media/poster.jpg"
+              width="1280"
+              height="720"
+              aria-label="Real-robot SCARA arm cycling between the blue tray and green work surface"
             >
-            <figcaption><span>Defense footage</span>Physical SCARA arm cycling between two work zones with Z-axis actuation.</figcaption>
+              <source src="media/demo.mp4" type="video/mp4" />
+            </video>
+            <figcaption><span>Defense footage</span>Physical SCARA arm cycling between two work zones with Z-axis actuation · <a href="media/demo.mp4">MP4 ↗</a></figcaption>
           </figure>
           <figure class="capture">
             <div class="capture-head"><span class="scope-mark" aria-hidden="true">⌖</span> Vision Host Console</div>
