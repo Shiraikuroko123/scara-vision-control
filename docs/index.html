@@ -1,35 +1,33 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SCARA · 基于机器视觉的精密尺寸测量与多轴运动控制系统设计 | 谌章伟</title>
+    <title>SCARA · Machine Vision Measurement &amp; Multi-Axis Motion Control | Zhangwei Chen</title>
     <meta
       name="description"
-      content="武汉大学本科毕业设计。查看 SCARA 机械臂实拍、九点标定实验、几何检测结果和 Qt/C++ 上位机源码。"
+      content="Wuhan University B.Eng. thesis by Zhangwei Chen. Real-robot SCARA demonstration, 9-point affine calibration, tool-offset geometry, YOLO11-OBB inspection, and Qt/C++ host source code."
     />
     <meta name="theme-color" content="#f6f4ed" />
     <link rel="canonical" href="https://shiraikuroko123.github.io/scara-vision-control/" />
-    <link rel="alternate" hreflang="zh-CN" href="https://shiraikuroko123.github.io/scara-vision-control/" />
-    <link rel="alternate" hreflang="en" href="https://shiraikuroko123.github.io/scara-vision-control/en.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="SCARA 视觉测量与多轴运动控制 · 谌章伟" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="SCARA Vision Measurement &amp; Multi-Axis Motion Control · Zhangwei Chen" />
     <meta
       property="og:description"
-      content="从相机平面坐标到机械臂轨迹。含答辩演示、坐标标定与工具偏置交互、毕业论文与工程源码。"
+      content="From camera-plane part pose to robot-frame task points and continuous joint trajectories. Includes real-robot video, interactive calibration &amp; tool-offset demos, and C++/Qt source."
     />
     <meta property="og:url" content="https://shiraikuroko123.github.io/scara-vision-control/" />
     <meta
       property="og:image"
       content="https://shiraikuroko123.github.io/scara-vision-control/media/poster.jpg"
     />
-    <meta property="og:image:alt" content="实验台上红色 SCARA 机械臂及工件" />
+    <meta property="og:image:alt" content="Red SCARA robot arm operating over a workcell with parts" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SCARA 视觉测量与多轴运动控制" />
+    <meta name="twitter:title" content="SCARA Vision Measurement &amp; Multi-Axis Motion Control" />
     <meta
       name="twitter:description"
-      content="谌章伟 · 武汉大学本科毕业设计。机械臂实拍、标定实验、论文与工程源码。"
+      content="Zhangwei Chen · Wuhan University B.Eng. thesis. Real-robot SCARA footage, calibration experiments, and C++/Qt host code."
     />
     <meta
       name="twitter:image"
@@ -44,29 +42,28 @@
     <script src="taskpoint.js" defer></script>
   </head>
   <body id="top">
-    <a class="skip" href="#main">跳至正文</a>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
       <div class="wrap nav-inner">
-        <a class="brand" href="#top"
-          ><img src="icon.svg" width="28" height="28" alt="" /><b>谌章伟</b><span> / 机器人项目</span></a
+        <a class="brand" href="https://shiraikuroko123.github.io/"
+          ><img src="icon.svg" width="28" height="28" alt="" /><b>Zhangwei Chen</b><span> / Robotics Capstone</span></a
         >
-        <nav aria-label="项目导航">
-          <a href="#system">视觉测量</a><a href="#motion">运动控制</a><a href="#results">实验结果</a
-          ><a class="lang-switch" href="en.html" lang="en">EN</a
+        <nav aria-label="Project navigation">
+          <a href="#system">Vision</a><a href="#motion">Control</a><a href="#results">Results</a
           ><a class="repo" href="https://github.com/Shiraikuroko123/scara-vision-control">GitHub ↗</a>
         </nav>
       </div>
     </header>
     <main id="main">
       <section class="wrap hero" aria-labelledby="hero-title">
-        <p class="byline"><i></i>武汉大学电子信息学院<span>/</span>本科毕业设计<span>/</span>2026</p>
+        <p class="byline"><i></i>Wuhan University · School of Electronic Information<span>/</span>B.Eng. Thesis<span>/</span>2026</p>
         <div class="title-row">
           <div class="wordmark" aria-hidden="true">SCARA<span>.</span></div>
-          <h1 id="hero-title">基于机器视觉的精密尺寸测量<br class="large-only" />与多轴运动控制系统设计</h1>
+          <h1 id="hero-title">Machine Vision Measurement <br class="large-only" />&amp; Multi-Axis Motion Control</h1>
         </div>
         <div class="hero-deck">
-          <p>从相机里的工件中心与朝向，算出工具作用点，生成机械臂可接收的关节轨迹。</p>
-          <a href="media/thesis.pdf">阅读论文 ↗</a>
+          <p>From camera-plane part centers and orientations to robot-frame task points and continuous, limit-checked joint trajectories.</p>
+          <a href="media/thesis.pdf">Thesis PDF (ZH) ↗</a>
         </div>
         <div class="evidence-strip">
           <figure class="workcell">
@@ -74,45 +71,45 @@
               id="open-film"
               class="film-link"
               href="media/demo.mp4"
-              aria-label="播放约 15 秒的 SCARA 工作台实机录像"
+              aria-label="Play 15-second real-robot SCARA workcell demonstration"
               ><img
                 src="media/poster.jpg"
                 width="1280"
                 height="720"
-                alt="红色 SCARA 机械臂位于蓝色托盘与绿色零件工作面之间"
+                alt="Red SCARA robot arm positioned between a blue tray and a green part work surface"
                 fetchpriority="high"
               /><span class="film-button"
-                ><i aria-hidden="true">▶</i> 播放实机录像 <small>00:15</small></span
+                ><i aria-hidden="true">▶</i> Play real-robot video <small>00:15</small></span
               ></a
             >
-            <figcaption><span>答辩实录</span>机械臂在两个工作区域间往返，末端升降。</figcaption>
+            <figcaption><span>Defense footage</span>Physical SCARA arm cycling between two work zones with Z-axis actuation.</figcaption>
           </figure>
           <figure class="capture">
-            <div class="capture-head"><span class="scope-mark" aria-hidden="true">⌖</span> 视觉上位机</div>
+            <div class="capture-head"><span class="scope-mark" aria-hidden="true">⌖</span> Vision Host Console</div>
             <a class="shot" href="media/vision-console.webp"
               ><img
                 src="media/vision-console.webp"
                 width="1430"
                 height="769"
-                alt="视觉页左侧显示零件灰度图和标定操作，右侧显示工作空间与日志"
+                alt="Qt workstation showing grayscale part inspection and calibration controls on the left, workspace and logs on the right"
             /></a>
-            <p>采集线程传入图像，Qt 界面记录标定点，后台通信线程读取执行端状态。</p>
-            <figcaption><a href="media/thesis.pdf#page=51">图 6.1(c) · 视觉页 ↗</a></figcaption>
+            <p>A capture thread streams camera frames, the Qt UI records calibration points, and a dedicated communication thread polls controller state.</p>
+            <figcaption><a href="media/thesis.pdf#page=51">Fig. 6.1(c) · Vision panel ↗</a></figcaption>
           </figure>
         </div>
       </section>
-      <nav class="wrap contents" aria-label="系统流程">
-        <a href="#system"><span>工件图像</span>提取中心与朝向</a
-        ><a href="#calibration"><span>平面标定</span>从像素到毫米</a
-        ><a href="#taskpoint"><span>工具坐标</span>算出作用点</a
-        ><a href="#motion"><span>运动控制</span>生成与下发轨迹</a>
+      <nav class="wrap contents" aria-label="System pipeline">
+        <a href="#system"><span>Part Vision</span>Center &amp; orientation</a
+        ><a href="#calibration"><span>9-Point Calibration</span>Pixels to millimeters</a
+        ><a href="#taskpoint"><span>Tool Frame</span>Offset task points</a
+        ><a href="#motion"><span>Motion Control</span>IK &amp; packet dispatch</a>
       </nav>
       <section id="system" class="wrap chapter">
         <div class="section-intro">
-          <p class="kicker">第 3–4 章 / 视觉测量</p>
-          <h2 id="system-title">从工件轮廓读出姿态</h2>
+          <p class="kicker">Ch. 3–4 / Vision Measurement</p>
+          <h2 id="system-title">Reading part pose from contours</h2>
           <p>
-            同一台相机要看清小零件的轮廓，也要覆盖多个检测位置。多轴机构负责切换检测位置，各处识别出的目标用同一个机械平面坐标系表示。
+            A single industrial camera resolves small part geometries across multiple inspection stations. Multi-axis positioning switches stations while expressing every detected target in one shared robot plane.
           </p>
         </div>
         <div class="story-grid">
@@ -123,23 +120,22 @@
                 width="1200"
                 height="1044"
                 loading="lazy"
-                alt="论文六步图，展示从工件原图、轮廓到最终姿态标注的过程"
+                alt="Six-stage vision pipeline from raw grayscale image and extracted contours to final pose annotation"
             /></a>
-            <figcaption><a href="media/thesis.pdf#page=34">图 4.3 ↗</a> 从相机原图到工件姿态标注</figcaption>
+            <figcaption><a href="media/thesis.pdf#page=34">Fig. 4.3 ↗</a> Six-stage pipeline from raw image to part pose</figcaption>
           </figure>
           <div class="marginalia">
-            <h3>几何形状决定提取方法</h3>
+            <h3>Geometry-adaptive pose extraction</h3>
             <p>
-              圆形目标由轮廓拟合圆心。长条大目标根据主要轮廓确定长轴，小目标的轮廓容易破碎，先取凸包，再用主成分分析（PCA）估计主方向。接近圆形或正方形时，长轴方向难以稳定确定。
+              Circular targets are fitted directly for center estimation. Elongated parts use their primary contour axis; small parts with fragmented edges first form a convex hull, then apply PCA to estimate principal orientation. Near-circular or square parts remain inherently ambiguous along the major axis.
             </p>
-            <h3>旋转框如何回到原图</h3>
+            <h3>Mapping oriented boxes back to raw pixels</h3>
             <p>
-              YOLO11-OBB
-              给出缺陷的中心、尺度和旋转角。输入图像经过缩放与补边，输出框必须扣除左侧与顶部的实际填充量、还原缩放，才能与原始像素坐标对应。
+              YOLO11-OBB predicts defect centers, dimensions, and rotation angles on letterboxed inputs. Post-processing subtracts the exact left/top padding and rescales boxes back into original image coordinates before robot mapping.
             </p>
             <div class="source-links">
-              <a href="media/target-pose.webp">查看姿态识别样例 · 图 7.4 ↗</a
-              ><a href="#results">查看缺陷检测结果 ↓</a>
+              <a href="media/target-pose.webp">Pose recognition sample · Fig. 7.4 ↗</a
+              ><a href="#results">Jump to defect metrics ↓</a>
             </div>
           </div>
         </div>
@@ -147,29 +143,27 @@
       <section class="dark chapter" id="calibration">
         <div class="wrap">
           <div class="section-intro">
-            <p class="kicker">第 3、7 章 / 九点标定</p>
-            <h2 id="lab-title">同一个点，两套坐标</h2>
+            <p class="kicker">Ch. 3 &amp; 7 / 9-Point Calibration</p>
+            <h2 id="lab-title">One physical point, two coordinate frames</h2>
             <p>
-              提取九个标记的圆心，按行列与机械示教点配对。每对点给出 X、Y 两个约束，共 18
-              个标量方程，拟合二维仿射矩阵的六个系数。
+              Nine calibration circle centers are paired row-by-row with taught robot coordinates. Each pair supplies X and Y constraints (18 scalar equations) to fit the six parameters of a 2D affine transform.
             </p>
           </div>
           <div class="cal-notes">
             <p>
-              试着增大横坐标 <b>u</b>。在这次安装条件下，图像向右移动 100 px、纵坐标不变，映射得到的机械 X
-              会减小约 8.17 mm。
+              Try increasing horizontal pixel <b>u</b>. Under this camera mount, moving 100 px right at fixed v shifts the mapped robot X coordinate by approximately −8.17 mm.
             </p>
-            <a href="media/thesis.pdf#page=59">式（7.1） · 论文第 52 页 ↗</a>
+            <a href="media/thesis.pdf#page=59">Eq. (7.1) · Thesis p. 52 ↗</a>
           </div>
           <div class="lab-layout">
             <div class="scope">
-              <div class="instrument-head"><b>图像平面</b><span>u / v · px</span></div>
+              <div class="instrument-head"><b>Image Plane</b><span>u / v · px</span></div>
               <svg
                 id="scope"
                 viewBox="0 0 640 400"
                 preserveAspectRatio="none"
                 role="img"
-                aria-label="像素坐标示意平面。可在图中点选位置，也可使用下方的坐标滑块。"
+                aria-label="Interactive pixel plane. Click anywhere on the grid or use the coordinate sliders below."
               >
                 <defs>
                   <pattern id="grid-small" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -187,34 +181,34 @@
                   <circle r="3" fill="#ff7949" />
                 </g>
               </svg>
-              <div class="instrument-foot"><span>原点位于左上角</span><span>u → &nbsp; v ↓</span></div>
+              <div class="instrument-foot"><span>Origin at top-left</span><span>u → &nbsp; v ↓</span></div>
             </div>
             <div class="console">
-              <h3>像素输入</h3>
+              <h3>Pixel Input</h3>
               <label for="coord-u"
-                >横坐标 u <span><output id="u-value" for="coord-u">320</output> px</span></label
+                >Horizontal u <span><output id="u-value" for="coord-u">320</output> px</span></label
               ><input type="range" id="coord-u" min="0" max="640" value="320" step="1" />
               <label for="coord-v"
-                >纵坐标 v <span><output id="v-value" for="coord-v">200</output> px</span></label
+                >Vertical v <span><output id="v-value" for="coord-v">200</output> px</span></label
               ><input type="range" id="coord-v" min="0" max="400" value="200" step="1" />
               <div class="readout">
-                <h3>机械坐标输出</h3>
+                <h3>Robot-Plane Output</h3>
                 <p>X <strong id="out-x">154.25</strong> mm</p>
                 <p>Y <strong id="out-y">291.73</strong> mm</p>
               </div>
               <button class="reset" id="reset" type="button">
-                恢复中心点 <span aria-hidden="true">↺</span>
+                Reset center <span aria-hidden="true">↺</span>
               </button>
             </div>
           </div>
           <details class="equation">
-            <summary>查看标定矩阵与适用条件</summary>
+            <summary>View calibration matrix &amp; operating conditions</summary>
             <div>
               <p class="formula">
                 X = −0.081678u − 0.000254v + 180.434325<br />Y = −0.001022u + 0.080944v + 275.869569
               </p>
               <p>
-                输入单位为像素，输出单位为毫米。论文在固定相机安装、固定平面和光照条件下获得该矩阵。图中的输入范围供交互演示使用，超出标定区域时需要重新验证。
+                Inputs are in pixels and outputs in millimeters. The matrix was identified under a fixed camera mount, fixed work plane, and fixed lighting. The interactive range is for demonstration; points outside the calibrated field require re-verification.
               </p>
             </div>
           </details>
@@ -222,18 +216,18 @@
       </section>
       <section class="wrap chapter" id="taskpoint">
         <div class="section-intro">
-          <p class="kicker">第 4 章 / 工具偏置</p>
-          <h2>工件转动，加工点也会移动</h2>
+          <p class="kicker">Ch. 4 / Tool Offset</p>
+          <h2>As the part rotates, the task point moves</h2>
           <p>
-            夹具要对准的孔位可能偏离工件中心。先修正相机与机械坐标的旋向及夹具安装偏角，再让工具偏置随工件旋转，最后加回中心坐标。
+            The target feature may be offset from the part center. After aligning camera-to-robot handedness and fixture mounting angle, the local tool offset rotates with the workpiece and adds back to the robot-frame center.
           </p>
         </div>
         <figure class="interactive">
-          <task-point-demo><p>工具作用点等于机械平面中的工件中心加上旋转后的工具偏置。</p></task-point-demo>
+          <task-point-demo><p>The robot-frame task point equals the part center plus the rotated local tool offset.</p></task-point-demo>
           <figcaption>
-            <a href="media/thesis.pdf#page=40">式（4.19） · 论文第 33 页 ↗</a>
-            调节角度，可查看偏置点在机械坐标系中的位置。<a href="media/thesis-task-transform.webp"
-              >图 4.7 · 参数转换流程 ↗</a
+            <a href="media/thesis.pdf#page=40">Eq. (4.19) · Thesis p. 33 ↗</a>
+            Adjust the angle to inspect the resulting task point in robot coordinates.<a href="media/thesis-task-transform.webp"
+              >Fig. 4.7 · Transform pipeline ↗</a
             >
           </figcaption>
         </figure>
@@ -241,49 +235,49 @@
       <section class="motion chapter" id="motion">
         <div class="wrap">
           <div class="section-intro">
-            <p class="kicker">第 5–6 章 / 运动控制</p>
-            <h2>从作用点到关节轨迹</h2>
+            <p class="kicker">Ch. 5–6 / Motion Control</p>
+            <h2>From task points to joint trajectories</h2>
             <p>
-              同一平面位置可能有肘上、肘下两组逆解。沿着直线或圆弧运动时，相邻位置还需要对应连续、合法的关节状态。
+              A planar target generally admits both elbow-up and elbow-down inverse kinematics branches. Along linear or circular paths, adjacent waypoints must preserve continuous, joint-limit-valid configurations.
             </p>
           </div>
           <div class="mechanics">
             <article>
-              <h3>沿用上一点的关节状态</h3>
+              <h3>Branch continuity &amp; path subdivision</h3>
               <p>
-                对插补点先检查工作空间和关节限位，再参照前一点的关节状态选解。若一段路径无法获得连续合法的解，程序将其二分，用前半段的终态继续求解后半段。
+                Each interpolated waypoint is checked against workspace and joint limits before selecting the IK branch closest to the previous joint state. If a segment lacks a continuous valid solution, the planner bisects it and continues from the midpoint terminal state.
               </p>
               <div class="source-links">
                 <a
                   href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/scara_robot_enhanced.cpp#L167"
-                  >逆运动学源码 ↗</a
+                  >Inverse kinematics source ↗</a
                 ><a
                   href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/scara_robot_enhanced.cpp#L456"
-                  >分段插补源码 ↗</a
+                  >Path interpolation source ↗</a
                 >
               </div>
             </article>
             <article>
-              <h3>按控制器请求逐点下发</h3>
+              <h3>Handshake-driven point dispatch</h3>
               <dl class="states">
                 <div>
                   <dt>999</dt>
-                  <dd>控制器请求下一点，上位机写入关节量与世界坐标。</dd>
+                  <dd>Controller requests the next waypoint; host writes joint and Cartesian targets.</dd>
                 </div>
                 <div>
                   <dt>666</dt>
-                  <dd>重发上一包，保留当前进度。</dd>
+                  <dd>Resends the previous packet without advancing trajectory index.</dd>
                 </div>
                 <div>
                   <dt>111 / 222</dt>
-                  <dd>分别标记普通点与末点发送完成。</dd>
+                  <dd>Marks normal waypoint completion and final waypoint completion, respectively.</dd>
                 </div>
               </dl>
               <div class="source-links">
-                <a href="media/thesis.pdf#page=66">表 7.10 · 通信联调 ↗</a
+                <a href="media/thesis.pdf#page=66">Table 7.10 · Protocol logs ↗</a
                 ><a
                   href="https://github.com/Shiraikuroko123/scara-vision-control/blob/main/src/trajectorysender.cpp#L119"
-                  >发送与重发源码 ↗</a
+                  >Dispatch &amp; retry source ↗</a
                 >
               </div>
             </article>
@@ -292,24 +286,24 @@
       </section>
       <section class="wrap chapter" id="results">
         <div class="section-intro">
-          <p class="kicker">第 7–8 章 / 实验与讨论</p>
-          <h2 id="findings-title">实验测到了什么</h2>
+          <p class="kicker">Ch. 7–8 / Experiments &amp; Discussion</p>
+          <h2 id="findings-title">What the experiments measured</h2>
           <p>
-            天海缺陷验证集用于评价有向框的检测表现。机械坐标换算和控制器通信分别使用标定矩阵与状态记录验证。
+            Oriented defect detection was evaluated on the Tianhai defect validation set. Coordinate mapping and controller communication were validated via the calibrated affine matrix and host status logs.
           </p>
         </div>
         <div class="results-grid">
           <div class="score">
-            <p>YOLO11-OBB · 验证集 mAP50–95</p>
+            <p>YOLO11-OBB · Validation mAP50–95</p>
             <strong>95.18<span>%</span></strong>
-            <p>输入 640 × 640，训练 400 轮。第 385 轮的验证集 mAP50–95 最高，第 400 轮为 94.64%。现场推理耗时与独立测试集表现仍待验证。</p>
+            <p>640 × 640 input, 400 training epochs. Peak validation mAP50–95 occurred at epoch 385 (94.64% at epoch 400). On-line inference latency and independent test-set generalization remain to be measured.</p>
             <dl class="score-sub">
               <div>
-                <dt>精确率</dt>
+                <dt>Precision</dt>
                 <dd>97.76%</dd>
               </div>
               <div>
-                <dt>召回率</dt>
+                <dt>Recall</dt>
                 <dd>99.41%</dd>
               </div>
               <div>
@@ -318,8 +312,8 @@
               </div>
             </dl>
             <div class="source-links">
-              <a href="media/thesis.pdf#page=62">表 7.6 · 同一轮次指标 ↗</a
-              ><a href="media/thesis-precision-recall.webp">图 7.2(a) · PR 曲线 ↗</a>
+              <a href="media/thesis.pdf#page=62">Table 7.6 · Epoch metrics ↗</a
+              ><a href="media/thesis-precision-recall.webp">Fig. 7.2(a) · PR curve ↗</a>
             </div>
           </div>
           <figure class="plate">
@@ -328,38 +322,36 @@
                 src="media/thesis-validation-predictions.webp"
                 width="1720"
                 height="1312"
-                alt="天海缺陷验证集上的零件表面旋转预测框、类别与置信度"
+                alt="Oriented bounding-box defect predictions with class labels and confidence scores on the validation set"
                 loading="lazy"
             /></a>
             <figcaption>
-              <a href="media/thesis.pdf#page=64">图 7.3(b) ↗</a> 验证集上的缺陷旋转框预测
+              <a href="media/thesis.pdf#page=64">Fig. 7.3(b) ↗</a> Oriented defect predictions on the validation set
             </figcaption>
           </figure>
         </div>
         <dl class="record">
           <div>
-            <dt>标定尺度</dt>
+            <dt>Calibration scale</dt>
             <dd>
-              <b>约 0.081 mm/px</b> 是矩阵的主尺度。给定 0.5 px 的中心定位扰动，其传播上界约为 0.041
-              mm。独立验证点的残差记录尚不完整。<a href="media/thesis.pdf#page=59">表 7.3 ↗</a>
+              <b>~0.081 mm/px</b> principal scale. A 0.5 px center-localization perturbation propagates to an upper bound of ~0.041 mm. Independent holdout-point residual logs remain incomplete.<a href="media/thesis.pdf#page=59"> Table 7.3 ↗</a>
             </dd>
           </div>
           <div>
-            <dt>控制器通信</dt>
+            <dt>Controller polling</dt>
             <dd>
-              <b>约 5 ms</b>
-              是上位机查询执行端状态的轮询间隔。联调覆盖正常发送、重发、末点标记及不可达目标拦截。<a
+              <b>~5 ms</b> host polling interval for reading controller status. Integration tests verified normal dispatch, packet retry, final-point handshakes, and unreachable-target rejection.<a
                 href="media/thesis.pdf#page=66"
-                >表 7.10–7.11 ↗</a
+                > Tables 7.10–7.11 ↗</a
               >
             </dd>
           </div>
           <div>
-            <dt>待实物测量</dt>
+            <dt>Open physical checks</dt>
             <dd>
-              末端绝对定位误差、重复定位精度、沿轨迹的执行偏差，以及飞拍触发的时序误差仍待量化。<a
+              End-effector absolute accuracy, repeatability, path-tracking error, and on-the-fly trigger timing remain to be quantified on hardware.<a
                 href="media/thesis.pdf#page=69"
-                >第 8 章 ↗</a
+                > Ch. 8 ↗</a
               >
             </dd>
           </div>
@@ -368,32 +360,32 @@
       <section class="resources">
         <div class="wrap res-inner">
           <div>
-            <p class="kicker">项目资料</p>
-            <h2 id="resources-title">论文与源码</h2>
-            <p>谌章伟 · 武汉大学 · 2026</p>
+            <p class="kicker">Materials</p>
+            <h2 id="resources-title">Thesis &amp; Source Code</h2>
+            <p>Zhangwei Chen · Wuhan University · 2026</p>
           </div>
           <div class="res-links">
-            <a href="media/thesis.pdf">毕业论文 <small>PDF ↗</small></a
+            <a href="media/thesis.pdf">Undergraduate Thesis (ZH) <small>PDF ↗</small></a
             ><a href="https://github.com/Shiraikuroko123/scara-vision-control"
-              >Qt / C++ 工程源码 <small>GitHub ↗</small></a
-            ><a href="media/defense.pdf">答辩幻灯片 <small>PDF ↗</small></a
-            ><a href="media/demo.mp4">工作台运行录像 <small>MP4 ↗</small></a>
+              >Qt / C++ Host Source Code <small>GitHub ↗</small></a
+            ><a href="media/defense.pdf">Defense Slides (ZH) <small>PDF ↗</small></a
+            ><a href="media/demo.mp4">Workcell Demonstration Video <small>MP4 ↗</small></a>
           </div>
         </div>
       </section>
     </main>
-    <footer class="wrap"><span>谌章伟 / SCARA</span><a href="#top">回到顶部 ↑</a></footer>
+    <footer class="wrap"><span>Zhangwei Chen / SCARA</span><a href="#top">Back to top ↑</a></footer>
     <dialog id="film" aria-labelledby="film-title">
       <header>
-        <h2 id="film-title">SCARA 工作台实机录像</h2>
-        <button id="close-film" type="button" aria-label="关闭视频">关闭 ×</button>
+        <h2 id="film-title">SCARA Workcell Real-Robot Video</h2>
+        <button id="close-film" type="button" aria-label="Close video">Close ×</button>
       </header>
       <video id="demo" controls playsinline preload="none" poster="media/poster.jpg">
         <source src="media/demo.mp4" type="video/mp4" />
       </video>
       <p>
-        14.7 秒，无音轨。红色机械臂在蓝色托盘与绿色工作面之间往返，末端在不同位置升降。<a href="media/demo.mp4"
-          >打开视频文件 ↗</a
+        14.7 s, silent. The red SCARA arm cycles between the blue tray and green work surface with Z-axis actuation.<a href="media/demo.mp4"
+          >Open MP4 file ↗</a
         >
       </p>
     </dialog>

@@ -36,8 +36,6 @@ h1, h2, h3 { color: inherit; line-height: 1.25; text-wrap: balance; }
 .brand { color: var(--dark); gap: .58rem; font-weight: 760; font-size: .95rem; letter-spacing: .015em; }
 .brand svg, .brand img { width: 25px; height: 25px; }
 .repo { color: var(--green); font-family: var(--mono); }
-.lang-switch { padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 3px; font-family: var(--mono); font-size: .74rem; color: var(--dark); }
-.lang-switch:hover { border-color: var(--orange); color: var(--orange); }
 .hero { padding-top: clamp(27px, 3.2vw, 55px); }
 .byline, .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; color: var(--orange); font: 650 .76rem/1.5 var(--mono), var(--sans); letter-spacing: .045em; }
 .title-row { display: grid; align-items: end; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr); column-gap: clamp(28px, 4vw, 66px); margin: .65rem 0 clamp(17px, 2.1vw, 30px); }
