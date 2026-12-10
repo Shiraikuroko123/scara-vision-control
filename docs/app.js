@@ -29,6 +29,8 @@ const pixelV = document.querySelector('#v-value');
 const machineX = document.querySelector('#out-x');
 const machineY = document.querySelector('#out-y');
 
+const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
 function updateCoordinates() {
   const u = horizontal.valueAsNumber;
   const v = vertical.valueAsNumber;
@@ -37,8 +39,8 @@ function updateCoordinates() {
   const y = -0.001022 * u + 0.080944 * v + 275.869569;
   pixelU.value = u;
   pixelV.value = v;
-  horizontal.setAttribute('aria-valuetext', `${u} 像素`);
-  vertical.setAttribute('aria-valuetext', `${v} 像素`);
+  horizontal.setAttribute('aria-valuetext', isEn ? `${u} px` : `${u} 像素`);
+  vertical.setAttribute('aria-valuetext', isEn ? `${v} px` : `${v} 像素`);
   machineX.textContent = x.toFixed(2);
   machineY.textContent = y.toFixed(2);
   cursor.setAttribute('transform', `translate(${u} ${v})`);
